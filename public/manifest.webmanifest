@@ -1,0 +1,30 @@
+{
+  "name": "Blendr",
+  "short_name": "Blendr",
+  "description": "All In One Unisex OS — booking, payments, and studio operations.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#061126",
+  "theme_color": "#061126",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "/brand/blendr-icon.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
