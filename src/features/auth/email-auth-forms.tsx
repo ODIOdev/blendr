@@ -19,6 +19,19 @@ import {
   updatePassword,
 } from "@/features/auth/actions";
 
+type AuthActionResult =
+  | { error: string }
+  | { success: boolean; message: string }
+  | undefined;
+
+function actionError(result: AuthActionResult) {
+  return result && "error" in result ? result.error : null;
+}
+
+function actionMessage(result: AuthActionResult) {
+  return result && "message" in result ? result.message : null;
+}
+
 function ErrorBanner({ error }: { error: string | null }) {
   if (!error) return null;
   return (
@@ -68,7 +81,8 @@ export function SignInForm({ message }: { message?: string | null }) {
           onClick={() =>
             startTransition(async () => {
               const result = await signInWithOAuth("google");
-              if (result?.error) setError(result.error);
+              const err = actionError(result);
+              if (err) setError(err);
             })
           }
         >
@@ -81,7 +95,8 @@ export function SignInForm({ message }: { message?: string | null }) {
           onClick={() =>
             startTransition(async () => {
               const result = await signInWithOAuth("apple");
-              if (result?.error) setError(result.error);
+              const err = actionError(result);
+              if (err) setError(err);
             })
           }
         >
@@ -102,8 +117,12 @@ export function SignInForm({ message }: { message?: string | null }) {
             setError(null);
             startTransition(async () => {
               const result = await signInWithMagicLink(fd);
-              if (result?.error) setError(result.error);
-              else if (result?.message) setInfo(result.message);
+              const err = actionError(result);
+              if (err) setError(err);
+              else {
+                const msg = actionMessage(result);
+                if (msg) setInfo(msg);
+              }
             });
           }}
         >
@@ -144,7 +163,8 @@ export function SignInForm({ message }: { message?: string | null }) {
             setError(null);
             startTransition(async () => {
               const result = await signInWithPassword(fd);
-              if (result?.error) setError(result.error);
+              const err = actionError(result);
+              if (err) setError(err);
             });
           }}
         >
@@ -256,7 +276,8 @@ export function SignUpForm({
           onClick={() =>
             startTransition(async () => {
               const result = await signInWithOAuth("google");
-              if (result?.error) setError(result.error);
+              const err = actionError(result);
+              if (err) setError(err);
             })
           }
         >
@@ -269,7 +290,8 @@ export function SignUpForm({
           onClick={() =>
             startTransition(async () => {
               const result = await signInWithOAuth("apple");
-              if (result?.error) setError(result.error);
+              const err = actionError(result);
+              if (err) setError(err);
             })
           }
         >
@@ -283,7 +305,8 @@ export function SignUpForm({
           setError(null);
           startTransition(async () => {
             const result = await signUpWithPassword(fd);
-            if (result?.error) setError(result.error);
+            const err = actionError(result);
+            if (err) setError(err);
           });
         }}
       >
@@ -364,8 +387,12 @@ export function ForgotPasswordForm() {
           setError(null);
           startTransition(async () => {
             const result = await requestPasswordReset(fd);
-            if (result?.error) setError(result.error);
-            else if (result?.message) setInfo(result.message);
+            const err = actionError(result);
+            if (err) setError(err);
+            else {
+              const msg = actionMessage(result);
+              if (msg) setInfo(msg);
+            }
           });
         }}
       >
@@ -417,7 +444,8 @@ export function ResetPasswordForm() {
           setError(null);
           startTransition(async () => {
             const result = await updatePassword(fd);
-            if (result?.error) setError(result.error);
+            const err = actionError(result);
+            if (err) setError(err);
           });
         }}
       >

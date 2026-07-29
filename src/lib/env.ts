@@ -1,8 +1,8 @@
 import { z } from "zod";
 
 /** Treat blank env values as unset so optional fields don't fail min(1). */
-function emptyToUndefined(value: unknown) {
-  if (typeof value !== "string") return value;
+function emptyToUndefined(value: unknown): string | undefined {
+  if (typeof value !== "string") return undefined;
   const trimmed = value.trim();
   return trimmed.length ? trimmed : undefined;
 }
@@ -136,16 +136,16 @@ function readPublicEnv(): PublicEnv {
           devPlaceholders.NEXT_PUBLIC_APP_URL,
         NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY: emptyToUndefined(
           process.env.NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY,
-        ) as string | undefined,
+        ),
         NEXT_PUBLIC_POSTHOG_KEY: emptyToUndefined(
           process.env.NEXT_PUBLIC_POSTHOG_KEY,
-        ) as string | undefined,
+        ),
         NEXT_PUBLIC_POSTHOG_HOST: emptyToUndefined(
           process.env.NEXT_PUBLIC_POSTHOG_HOST,
-        ) as string | undefined,
+        ),
         NEXT_PUBLIC_SENTRY_DSN: emptyToUndefined(
           process.env.NEXT_PUBLIC_SENTRY_DSN,
-        ) as string | undefined,
+        ),
       };
     }
     throw new Error(
